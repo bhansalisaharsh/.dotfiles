@@ -20,13 +20,16 @@ MoveWindowToMonitor(direction) {
         Send("{LWin down}{Ctrl down}{Right}{Ctrl up}{LWin up}")
     }
 
-    Sleep(3)  ; Reduced sleep time to 3ms for ultra-fast execution
+    Sleep(0.5)  ; Ultra-fast execution (1ms delay)
 
     ; Restore the extended window style
     WinSetExStyle("^0x80", "ahk_id " . hWnd)
-    
-    ; Sleep(2)  ; Quick delay to ensure stability
 
-    ; Re-activate the moved window
-    WinActivate("ahk_id " . hWnd)
+    Sleep(0.5)  ; Minimal delay before reactivating
+
+    ; Re-activate the moved window (forcing focus back)
+    if (WinExist("ahk_id " . hWnd)) {
+        WinActivate("ahk_id " . hWnd)
+        WinWaitActive("ahk_id " . hWnd, , 0.05)  ; Ensure the activation is processed
+    }
 }

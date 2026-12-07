@@ -9,3 +9,13 @@
     catch
         MsgBox("Couldn't launch Windows Terminal. Make sure it's installed.")
 }
+
+; --- Launch Chrome with Win + B ---
+#b::  ; '#' means the Windows key
+{
+    ; Try to run Chrome using its app executable location
+    try
+        Run("C:\Program Files\Google\Chrome\Application\chrome.exe")
+    catch
+        MsgBox("Couldn't launch Chrome. Make sure it's installed.")
+}
