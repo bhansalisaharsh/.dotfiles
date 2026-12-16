@@ -72,7 +72,7 @@ function Invoke-When-Available {
 
 # Shim all deferred functions
 foreach ($fn in @(
-    'powerhelp', 'ga', 'gaa', 'gcsm', 'gca', 'grbi', 'gd', 'gst', 'gco', 'gb', 'gm',
+    'powerhelp', 'g', 'ga', 'gaa', 'gcsm', 'gca', 'grbi', 'gd', 'gst', 'gco', 'gb', 'gm',
     'glg', 'glgp', 'glgg', 'glog', 'grs', 'grst', 'gsta', 'gstaa', 'gf', 'gl', 'gp', 'uncommit',
     'pkill', 'less', 'tree', 'la', 'll', 'cat', 'k', 'tf'
 )) {
@@ -221,8 +221,9 @@ $__initQueue.Enqueue({
 
         # Git aliases
         if (Test-LocalCommandExists 'git') {
-            Set-Alias g git -Force
+            # Set-Alias g git -Force
 
+            function g { git @args }
             function ga { git add @args }
             function gaa { git add . }
             function gcsm { git commit --signoff --message "$args" }
@@ -325,8 +326,10 @@ $__initQueue.Enqueue({
             Set-Alias grep rg -Force
         }
 
-        Set-Alias k kubectl -Force
-        Set-Alias tf terraform -Force
+        # Set-Alias k kubectl -Force
+
+	function tf { terraform @args }
+        # Set-Alias tf terraform -Force
 
         # Unified help command
         function powerhelp {
@@ -344,7 +347,7 @@ $__initQueue.Enqueue({
                     Get-Command -CommandType Function |
                         Where-Object {
                             $_.Name -in @(
-                                'ga', 'gaa', 'gcsm', 'gca', 'grbi', 'gd', 'gst', 'gco', 'gb', 'gm',
+                                'g', 'ga', 'gaa', 'gcsm', 'gca', 'grbi', 'gd', 'gst', 'gco', 'gb', 'gm',
                                 'glg', 'glgp', 'glgg', 'glog', 'grs', 'grst', 'gsta', 'gstaa', 'gf', 'gl', 'gp',
                                 'pkill', 'less', 'tree', 'la', 'll', 'cat', 'k', 'tf'
                             )
