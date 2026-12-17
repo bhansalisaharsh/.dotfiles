@@ -141,20 +141,13 @@ if ((Test-ModuleAvailable 'CompletionPredictor') -and -not (Get-Module Completio
 # PSReadLine config only in VT-capable terminals
 if ($script:HasVT -and (Test-ModuleAvailable 'PSReadLine')) {
     try {
+        #Set-PSReadLineOption -EditMode Windows
+        Set-PSReadLineOption -EditMode Emacs
         Set-PSReadLineOption -PredictionSource HistoryAndPlugin
         Set-PSReadLineOption -HistorySaveStyle SaveIncrementally
         Set-PSReadLineOption -PredictionViewStyle InlineView
-        Set-PSReadLineOption -EditMode Windows
         Set-PSReadLineOption -HistorySearchCursorMovesToEnd
-
-        Set-PSReadLineKeyHandler -Key UpArrow -Function HistorySearchBackward
-        Set-PSReadLineKeyHandler -Key DownArrow -Function HistorySearchForward
-        Set-PSReadLineKeyHandler -Chord "Ctrl+RightArrow" -Function ForwardWord
-        Set-PSReadLineKeyHandler -Chord "Ctrl+'" -Function ForwardChar
-
         Set-PSReadLineOption -Colors @{ Selection = "`e[7m" }
-        Set-PSReadLineKeyHandler -Key Tab -Function MenuComplete
-        Set-PSReadLineKeyHandler -Key Ctrl+e -Function EndOfLine
 
         if (Test-CommandExists 'carapace') {
             $env:CARAPACE_BRIDGES = 'zsh,fish,bash,inshellisense,powershell'
@@ -406,23 +399,30 @@ $__initQueue.Enqueue({
     if (-not (Get-Command Set-PSReadLineKeyHandler -ErrorAction SilentlyContinue)) { return }
 
     try {
-        Set-PSReadLineKeyHandler -Key Ctrl+a -Function BeginningOfLine
-        Set-PSReadLineKeyHandler -Key Ctrl+e -Function EndOfLine
-        Set-PSReadLineKeyHandler -Key Ctrl+p -Function HistorySearchBackward
-        Set-PSReadLineKeyHandler -Key Ctrl+n -Function HistorySearchForward
-        Set-PSReadLineKeyHandler -Key Alt+f -Function ForwardWord
-        Set-PSReadLineKeyHandler -Key Alt+b -Function BackwardWord
-        Set-PSReadLineKeyHandler -Key Alt+d -Function DeleteWord
-        Set-PSReadLineKeyHandler -Key Ctrl+d -Function DeleteCharOrExit
-        Set-PSReadLineKeyHandler -Key Alt+w -Function CopyWord
-        Set-PSReadLineKeyHandler -Key Ctrl+u -Function BackwardDeleteLine
-        Set-PSReadLineKeyHandler -Key Ctrl+k -Function ForwardDeleteLine
-        Set-PSReadLineKeyHandler -Key Ctrl+y -Function Yank
+	# Added functionality to Emacs edit mode
+        Set-PSReadLineKeyHandler -Key Tab -Function MenuComplete
+        Set-PSReadLineKeyHandler -Chord "Ctrl+'" -Function ForwardChar
+        Set-PSReadLineKeyHandler -Key UpArrow -Function HistorySearchBackward
+        Set-PSReadLineKeyHandler -Key DownArrow -Function HistorySearchForward
         Set-PSReadLineKeyHandler -Key Ctrl+LeftArrow -Function BackwardWord
         Set-PSReadLineKeyHandler -Key Ctrl+RightArrow -Function ForwardWord
-        Set-PSReadLineKeyHandler -Key Ctrl+w -Function BackwardKillWord
-        Set-PSReadLineKeyHandler -Key Ctrl+h -Function BackwardDeleteChar
         Set-PSReadLineKeyHandler -Key Ctrl+Delete -Function KillWord
+
+	## Already covered in Emacs edit mode
+        #Set-PSReadLineKeyHandler -Key Ctrl+a -Function BeginningOfLine
+        #Set-PSReadLineKeyHandler -Key Ctrl+e -Function EndOfLine
+        #Set-PSReadLineKeyHandler -Key Ctrl+p -Function HistorySearchBackward
+        #Set-PSReadLineKeyHandler -Key Ctrl+n -Function HistorySearchForward
+        #Set-PSReadLineKeyHandler -Key Alt+f -Function ForwardWord
+        #Set-PSReadLineKeyHandler -Key Alt+b -Function BackwardWord
+        #Set-PSReadLineKeyHandler -Key Alt+d -Function DeleteWord
+        #Set-PSReadLineKeyHandler -Key Ctrl+d -Function DeleteCharOrExit
+        #Set-PSReadLineKeyHandler -Key Alt+w -Function CopyWord
+        #Set-PSReadLineKeyHandler -Key Ctrl+u -Function BackwardDeleteLine
+        #Set-PSReadLineKeyHandler -Key Ctrl+k -Function ForwardDeleteLine
+        #Set-PSReadLineKeyHandler -Key Ctrl+y -Function Yank
+        #Set-PSReadLineKeyHandler -Key Ctrl+w -Function BackwardKillWord
+        #Set-PSReadLineKeyHandler -Key Ctrl+h -Function BackwardDeleteChar
     }
     catch {}
 })
