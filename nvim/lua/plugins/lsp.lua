@@ -26,7 +26,8 @@ return {
             }
 
             for server, server_opts in pairs(opts.servers) do
-                if type(server_opts) == "table" and not ensure_installed[server] then
+                -- "*" holds global defaults for all servers (LazyVim >= 15), not a real server
+                if server ~= "*" and type(server_opts) == "table" and not ensure_installed[server] then
                     server_opts.mason = false
                 end
             end
