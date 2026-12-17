@@ -5,7 +5,7 @@
 	required = true
 [user]
 	name = User Name
-  email = user.name@domain.tld
+	email = user.name@domain.tld
 	signingkey = ~/.ssh/key.pub
 [gpg]
 	format = ssh
@@ -13,3 +13,11 @@
 	gpgsign = true
 [push]
 	autoSetupRemote = true
+[credential]
+	helper = manager
+[core]
+	autocrlf = input
+[pull]
+	ff = only
+[init]
+	defaultBranch = main
