@@ -151,25 +151,25 @@ if ($script:HasVT -and (Test-ModuleAvailable 'PSReadLine')) {
         Set-PSReadLineOption -Colors @{ Selection = "`e[7m" }
         Set-PSReadLineOption -WordDelimiters ';:,.[]{}()/\|^&*-=+''"–—― '
 
-        function Register-CarapaceCompletion {
-            [CmdletBinding()]
-            param (
-                [Parameter(Mandatory, Position = 0)]
-                [string[]] $AliasNames,
-
-                [Parameter(Mandatory, Position = 1)]
-                [string]   $Executable
-            )
-
-            if (-not $script:HasVT) { return }
-            if (-not (Get-Variable _carapace_lazy -Scope Script -ErrorAction SilentlyContinue) -and
-                -not (Get-Variable _carapace_lazy -Scope Global -ErrorAction SilentlyContinue)) {
-                return
-            }
-
-            $names = @($AliasNames) + $Executable
-            Register-ArgumentCompleter -Native -CommandName $names -ScriptBlock $_carapace_lazy
-        }
+        #function Register-CarapaceCompletion {
+        #    [CmdletBinding()]
+        #    param (
+        #        [Parameter(Mandatory, Position = 0)]
+        #        [string[]] $AliasNames,
+        #
+        #        [Parameter(Mandatory, Position = 1)]
+        #        [string]   $Executable
+        #    )
+        #
+        #    if (-not $script:HasVT) { return }
+        #    if (-not (Get-Variable _carapace_lazy -Scope Script -ErrorAction SilentlyContinue) -and
+        #        -not (Get-Variable _carapace_lazy -Scope Global -ErrorAction SilentlyContinue)) {
+        #        return
+        #    }
+        #
+        #    $names = @($AliasNames) + $Executable
+        #    Register-ArgumentCompleter -Native -CommandName $names -ScriptBlock $_carapace_lazy
+        #}
     }
     catch {
         # Ignore PSReadLine config errors in constrained terminals
@@ -428,17 +428,17 @@ $__initQueue.Enqueue({
     }
 })
 
-# Deferred: carapace completions
-$__initQueue.Enqueue({
-    if (-not (Test-CommandExists 'carapace')) { return }
-
-    try {
-        $env:CARAPACE_BRIDGES = 'zsh,fish,bash,inshellisense,powershell'
-        $env:CARAPACE_MATCH = '1'
-        carapace _carapace | Out-String | Invoke-Expression
-    }
-    catch {}
-})
+## Deferred: carapace completions
+#$__initQueue.Enqueue({
+#    if (-not (Test-CommandExists 'carapace')) { return }
+#
+#    try {
+#        $env:CARAPACE_BRIDGES = 'zsh,fish,bash,inshellisense,powershell'
+#        $env:CARAPACE_MATCH = '1'
+#        carapace _carapace | Out-String | Invoke-Expression
+#    }
+#    catch {}
+#})
 
 # Final config tweaks
 $__initQueue.Enqueue({
