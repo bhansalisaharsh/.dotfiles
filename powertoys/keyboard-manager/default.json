@@ -1,0 +1,45 @@
+{
+  "remapKeys": {
+    "inProcess": [
+      { "originalKeys": "20", "newRemapKeys": "162" }
+    ]
+  },
+  "remapKeysToText": {
+    "inProcess": []
+  },
+  "remapShortcuts": {
+    "global": [
+      {
+        "originalKeys": "91;84",
+        "exactMatch": true,
+        "operationType": 1,
+        "runProgramFilePath": "%LOCALAPPDATA%\\Microsoft\\WindowsApps\\wt.exe",
+        "runProgramArgs": "",
+        "runProgramStartInDir": "",
+        "runProgramElevationLevel": 0,
+        "runProgramAlreadyRunningAction": 1,
+        "runProgramStartWindowType": 0,
+        "newRemapKeys": ""
+      },
+      {
+        "originalKeys": "91;66",
+        "exactMatch": true,
+        "operationType": 1,
+        "runProgramFilePath": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+        "runProgramArgs": "",
+        "runProgramStartInDir": "",
+        "runProgramElevationLevel": 0,
+        "runProgramAlreadyRunningAction": 1,
+        "runProgramStartWindowType": 0,
+        "newRemapKeys": ""
+      },
+      { "originalKeys": "91;81", "exactMatch": true, "operationType": 0, "newRemapKeys": "18;115" },
+      { "originalKeys": "162;18;16;67", "exactMatch": true, "operationType": 0, "newRemapKeys": "20" }
+    ],
+    "appSpecific": []
+  },
+  "remapShortcutsToText": {
+    "global": [],
+    "appSpecific": []
+  }
+}
