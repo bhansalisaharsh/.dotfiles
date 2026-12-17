@@ -269,21 +269,15 @@ $__initQueue.Enqueue({
 
         # Utils
         function pkill {
-            if (-not (Test-LocalCommandExists 'rg')) {
-                Write-Warning "ripgrep (rg) is not installed."
+            param([Parameter(Mandatory)][string]$Name)
+
+            $procs = Get-Process -Name "*$Name*" -ErrorAction SilentlyContinue
+            if (-not $procs) {
+                Write-Warning "No matching process found."
                 return
             }
 
-            $pidMatch = ps | rg @args | ForEach-Object {
-                $_ -replace '.*?(\d{4,7}).*', '$1'
-            } | Select-Object -First 1
-
-            if ($pidMatch) {
-                taskkill -f -pid $pidMatch.Trim()
-            }
-            else {
-                Write-Warning "No matching process found."
-            }
+            $procs | Stop-Process -Force
         }
 
         Remove-Item "Alias:less" -Force -ErrorAction SilentlyContinue
