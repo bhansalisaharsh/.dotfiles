@@ -147,6 +147,7 @@ if ($script:HasVT -and (Test-ModuleAvailable 'PSReadLine')) {
         Set-PSReadLineOption -HistorySaveStyle SaveIncrementally
         Set-PSReadLineOption -PredictionViewStyle InlineView
         Set-PSReadLineOption -HistorySearchCursorMovesToEnd
+        Set-PSReadLineOption -MaximumHistoryCount 32767
         Set-PSReadLineOption -Colors @{ Selection = "`e[7m" }
         Set-PSReadLineOption -WordDelimiters ';:,.[]{}()/\|^&*-=+''"–—― '
 
