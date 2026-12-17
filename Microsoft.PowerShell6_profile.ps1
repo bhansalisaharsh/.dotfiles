@@ -1,4 +1,4 @@
-# Start stopwatch
+﻿# Start stopwatch
 $sw = [System.Diagnostics.Stopwatch]::StartNew()
 
 # --- Set Environent Variables ---
