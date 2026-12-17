@@ -74,7 +74,7 @@ function Invoke-When-Available {
 foreach ($fn in @(
     'powerhelp', 'g', 'ga', 'gaa', 'gcsm', 'gca', 'grbi', 'gd', 'gst', 'gco', 'gb', 'gm',
     'glg', 'glgp', 'glgg', 'glog', 'grs', 'grst', 'gsta', 'gstaa', 'gf', 'gl', 'gp', 'uncommit',
-    'pkill', 'less', 'tree', 'la', 'll', 'cat', 'k', 'tf'
+    'pkill', 'less', 'tree', 'la', 'll', 'cat', 'tf' <# , 'k' #>
 )) {
     Set-Item "function:\$fn" { param($args) Invoke-When-Available -Name $MyInvocation.MyCommand.Name -Args $args }
 }
@@ -332,7 +332,7 @@ $__initQueue.Enqueue({
                             $_.Name -in @(
                                 'g', 'ga', 'gaa', 'gcsm', 'gca', 'grbi', 'gd', 'gst', 'gco', 'gb', 'gm',
                                 'glg', 'glgp', 'glgg', 'glog', 'grs', 'grst', 'gsta', 'gstaa', 'gf', 'gl', 'gp',
-                                'pkill', 'less', 'tree', 'la', 'll', 'cat', 'k', 'tf'
+                                'pkill', 'less', 'tree', 'la', 'll', 'cat', 'tf' <# , 'k' #>
                             )
                         } |
                         Sort-Object Name |
