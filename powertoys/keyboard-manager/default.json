@@ -34,7 +34,8 @@
         "newRemapKeys": ""
       },
       { "originalKeys": "91;81", "exactMatch": true, "operationType": 0, "newRemapKeys": "18;115" },
-      { "originalKeys": "162;18;16;67", "exactMatch": true, "operationType": 0, "newRemapKeys": "20" }
+      { "originalKeys": "162;18;16;67", "exactMatch": true, "operationType": 0, "newRemapKeys": "20" },
+      { "originalKeys": "91;18;67", "exactMatch": true, "operationType": 0, "newRemapKeys": "20" }
     ],
     "appSpecific": []
   },
