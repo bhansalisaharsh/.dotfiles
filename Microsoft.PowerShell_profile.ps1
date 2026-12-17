@@ -199,6 +199,10 @@ $__initQueue.Enqueue({
         try { Import-Module -Name PSFzf -Global -ErrorAction Stop } catch {}
     }
 
+    if (Test-ModuleAvailable 'PSReadLine') {
+        try { Import-Module -Name PSReadLine -Global -ErrorAction Stop } catch {}
+    }
+
     if (Test-ModuleAvailable 'Microsoft.WinGet.CommandNotFound') {
         try { Import-Module -Name Microsoft.WinGet.CommandNotFound -ErrorAction Stop } catch {}
     }
@@ -400,7 +404,7 @@ $__initQueue.Enqueue({
 
     try {
 	# Added functionality to Emacs edit mode
-        Set-PSReadLineKeyHandler -Key Tab -Function MenuComplete
+        #Set-PSReadLineKeyHandler -Key Tab -Function MenuComplete
         Set-PSReadLineKeyHandler -Chord "Ctrl+'" -Function ForwardChar
         Set-PSReadLineKeyHandler -Key UpArrow -Function HistorySearchBackward
         Set-PSReadLineKeyHandler -Key DownArrow -Function HistorySearchForward
@@ -442,6 +446,13 @@ $__initQueue.Enqueue({
     if (Get-Command Set-PsFzfOption -ErrorAction SilentlyContinue) {
         try {
             Set-PsFzfOption -PSReadLineChordProvider 'Ctrl+f' -PSReadLineChordReverseHistory 'Ctrl+r'
+
+	    ## Optional: Enable preview window during tab completion (toggle with Ctrl+/)
+	    # Set-PsFzfOption -TabCompletionPreviewWindow 'hidden' # right|up|down|hidden
+
+	    # Replace standard Tab completion with the fzf menu
+            Set-PSReadLineKeyHandler -Key Tab -ScriptBlock { Invoke-FzfTabCompletion }
+	    #Set-PSReadLineKeyHandler -Key Tab -Function MenuComplete
         }
         catch {}
     }
