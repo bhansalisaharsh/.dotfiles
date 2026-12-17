@@ -151,16 +151,6 @@ if ($script:HasVT -and (Test-ModuleAvailable 'PSReadLine')) {
         Set-PSReadLineOption -Colors @{ Selection = "`e[7m" }
         Set-PSReadLineOption -WordDelimiters ';:,.[]{}()/\|^&*-=+''"–—― '
 
-        if (Test-CommandExists 'carapace') {
-            $env:CARAPACE_BRIDGES = 'zsh,fish,bash,inshellisense,powershell'
-            $env:CARAPACE_MATCH = '1'
-
-            try {
-                carapace _carapace | Out-String | Invoke-Expression
-            }
-            catch {}
-        }
-
         function Register-CarapaceCompletion {
             [CmdletBinding()]
             param (
@@ -436,6 +426,18 @@ $__initQueue.Enqueue({
         }
         catch {}
     }
+})
+
+# Deferred: carapace completions
+$__initQueue.Enqueue({
+    if (-not (Test-CommandExists 'carapace')) { return }
+
+    try {
+        $env:CARAPACE_BRIDGES = 'zsh,fish,bash,inshellisense,powershell'
+        $env:CARAPACE_MATCH = '1'
+        carapace _carapace | Out-String | Invoke-Expression
+    }
+    catch {}
 })
 
 # Final config tweaks
