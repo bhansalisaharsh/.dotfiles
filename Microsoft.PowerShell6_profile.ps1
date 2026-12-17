@@ -90,13 +90,10 @@ if ($Host.UI.SupportsVirtualTerminal) {
 
     # if ( Test-Path '~/.inshellisense/powershell/init.ps1' -PathType Leaf ) { . ~/.inshellisense/powershell/init.ps1 }
 
-    $env:CARAPACE_BRIDGES = 'zsh,fish,bash,inshellisense,powershell' # optional
     # $env:CARAPACE_BRIDGE="inshellisense"
-    $env:CARAPACE_MATCH = 1
     Set-PSReadLineOption -Colors @{ "Selection" = "Gray" }
     Set-PSReadlineKeyHandler -Key Tab -Function MenuComplete
     Set-PSReadlineKeyHandler -Key Ctrl+e -Function EndOfLine
-    carapace _carapace | Out-String | Invoke-Expression
     Set-PSReadLineOption -HistorySearchCursorMovesToEnd
 
     function Register-CarapaceCompletion {
@@ -149,6 +146,18 @@ Remove-Variable -Name __initQueue -Scope Global -ErrorAction Ignore
 $global:__initQueue = [System.Collections.Queue]::Synchronized([System.Collections.Queue]::new())
 
 # Deferred: Modules
+# Deferred: carapace completions
+$__initQueue.Enqueue({
+    if (-not (Get-Command carapace -ErrorAction SilentlyContinue)) { return }
+
+    try {
+        $env:CARAPACE_BRIDGES = 'zsh,fish,bash,inshellisense,powershell' # optional
+        $env:CARAPACE_MATCH = 1
+        carapace _carapace | Out-String | Invoke-Expression
+    }
+    catch {}
+})
+
 $__initQueue.Enqueue({
         Import-Module -Name PSFzf -Global -ErrorAction SilentlyContinue
 
