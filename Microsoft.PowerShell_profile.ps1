@@ -303,8 +303,8 @@ $__initQueue.Enqueue({
 
         if (Test-LocalCommandExists 'eza') {
             Set-Alias ls eza -Force
-            function la { eza -lahg --color --icons @args }
-            function ll { eza -lahg --color --icons @args }
+            function la { eza -lahg --color always --icons auto @args }
+            function ll { eza -lahg --color always --icons auto @args }
         }
         else {
             function la { Get-ChildItem -Force @args }
