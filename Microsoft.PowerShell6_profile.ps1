@@ -197,7 +197,15 @@ $__initQueue.Enqueue({
 
             # Utils
             function pkill {
-                taskkill -f -im $(ps | rg @args | ForEach-Object { $_ -replace '.*?(\d{4,7}).*', '$1' } | Select-Object -First 1).Trim()
+                param([Parameter(Mandatory)][string]$Name)
+
+                $procs = Get-Process -Name "*$Name*" -ErrorAction SilentlyContinue
+                if (-not $procs) {
+                    Write-Warning "No matching process found."
+                    return
+                }
+
+                $procs | Stop-Process -Force
             }
 
             Remove-Item "Alias:less" -Force -ErrorAction SilentlyContinue
