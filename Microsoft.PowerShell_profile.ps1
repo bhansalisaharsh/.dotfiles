@@ -46,6 +46,15 @@ function Invoke-When-Available {
         [object[]]$Args
     )
 
+    # Remove the shim before searching. Otherwise Get-Command finds the shim itself,
+    # the loop never drains the queue, and the real command is never loaded.
+    if ($Type -eq "Function") {
+        Remove-Item "function:\$Name" -ErrorAction SilentlyContinue
+    }
+    elseif ($Type -eq "Alias") {
+        Remove-Item "alias:\$Name" -ErrorAction SilentlyContinue
+    }
+
     while (-not (Get-Command $Name -CommandType $Type -ErrorAction SilentlyContinue)) {
         if ($global:__initQueue -and $global:__initQueue.Count -gt 0) {
             & $global:__initQueue.Dequeue()
@@ -53,13 +62,6 @@ function Invoke-When-Available {
         else {
             break
         }
-    }
-
-    if ($Type -eq "Function") {
-        Remove-Item "function:\$Name" -ErrorAction SilentlyContinue
-    }
-    elseif ($Type -eq "Alias") {
-        Remove-Item "alias:\$Name" -ErrorAction SilentlyContinue
     }
 
     if (Get-Command $Name -ErrorAction SilentlyContinue) {
