@@ -80,6 +80,7 @@ if ($Host.UI.SupportsVirtualTerminal) {
     Set-PSReadLineOption -PredictionViewStyle InlineView
     Set-PSReadLineOption -EditMode Windows
     Set-PSReadLineOption -HistorySearchCursorMovesToEnd
+    Set-PSReadLineOption -MaximumHistoryCount 32767
 
     # Set-PSReadLineKeyHandler -Key Tab -Function Complete
     Set-PSReadLineKeyHandler -Key UpArrow -Function HistorySearchBackward
