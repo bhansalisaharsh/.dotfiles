@@ -148,6 +148,7 @@ if ($script:HasVT -and (Test-ModuleAvailable 'PSReadLine')) {
         Set-PSReadLineOption -PredictionViewStyle InlineView
         Set-PSReadLineOption -HistorySearchCursorMovesToEnd
         Set-PSReadLineOption -Colors @{ Selection = "`e[7m" }
+        Set-PSReadLineOption -WordDelimiters ';:,.[]{}()/\|^&*-=+''"–—― '
 
         if (Test-CommandExists 'carapace') {
             $env:CARAPACE_BRIDGES = 'zsh,fish,bash,inshellisense,powershell'
@@ -367,7 +368,7 @@ $__initQueue.Enqueue({
                         'BeginningOfLine', 'EndOfLine', 'ClearScreen',
                         'DeleteChar', 'BackwardDeleteChar',
                         'HistorySearchBackward', 'HistorySearchForward',
-                        'YankLastArg', 'DeleteCharOrExit'
+                        'YankLastArg', 'DeleteCharOrExit', 'BackwardKillWord'
                     )
 
                     Get-PSReadLineKeyHandler |
@@ -411,6 +412,8 @@ $__initQueue.Enqueue({
         Set-PSReadLineKeyHandler -Key Ctrl+LeftArrow -Function BackwardWord
         Set-PSReadLineKeyHandler -Key Ctrl+RightArrow -Function ForwardWord
         Set-PSReadLineKeyHandler -Key Ctrl+Delete -Function KillWord
+        Set-PSReadLineKeyHandler -Key Ctrl+Backspace -Function BackwardKillWord
+        Set-PSReadLineKeyHandler -Key Ctrl+w -Function BackwardKillWord
 
 	## Already covered in Emacs edit mode
         #Set-PSReadLineKeyHandler -Key Ctrl+a -Function BeginningOfLine
@@ -425,7 +428,6 @@ $__initQueue.Enqueue({
         #Set-PSReadLineKeyHandler -Key Ctrl+u -Function BackwardDeleteLine
         #Set-PSReadLineKeyHandler -Key Ctrl+k -Function ForwardDeleteLine
         #Set-PSReadLineKeyHandler -Key Ctrl+y -Function Yank
-        #Set-PSReadLineKeyHandler -Key Ctrl+w -Function BackwardKillWord
         #Set-PSReadLineKeyHandler -Key Ctrl+h -Function BackwardDeleteChar
     }
     catch {}
