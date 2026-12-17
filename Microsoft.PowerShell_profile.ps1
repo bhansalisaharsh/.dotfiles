@@ -370,7 +370,7 @@ $__initQueue.Enqueue({
                         'BeginningOfLine', 'EndOfLine', 'ClearScreen',
                         'DeleteChar', 'BackwardDeleteChar',
                         'HistorySearchBackward', 'HistorySearchForward',
-                        'YankLastArg'
+                        'YankLastArg', 'DeleteCharOrExit'
                     )
 
                     Get-PSReadLineKeyHandler |
@@ -413,6 +413,7 @@ $__initQueue.Enqueue({
         Set-PSReadLineKeyHandler -Key Alt+f -Function ForwardWord
         Set-PSReadLineKeyHandler -Key Alt+b -Function BackwardWord
         Set-PSReadLineKeyHandler -Key Alt+d -Function DeleteWord
+        Set-PSReadLineKeyHandler -Key Ctrl+d -Function DeleteCharOrExit
         Set-PSReadLineKeyHandler -Key Alt+w -Function CopyWord
         Set-PSReadLineKeyHandler -Key Ctrl+u -Function BackwardDeleteLine
         Set-PSReadLineKeyHandler -Key Ctrl+k -Function ForwardDeleteLine
