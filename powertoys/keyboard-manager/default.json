@@ -1,7 +1,10 @@
 {
   "remapKeys": {
     "inProcess": [
-      { "originalKeys": "20", "newRemapKeys": "162" }
+      {
+        "originalKeys": "20",
+        "newRemapKeys": "162"
+      }
     ]
   },
   "remapKeysToText": {
@@ -10,32 +13,45 @@
   "remapShortcuts": {
     "global": [
       {
-        "originalKeys": "91;84",
+        "originalKeys": "17;18;16;67",
         "exactMatch": true,
-        "operationType": 1,
-        "runProgramFilePath": "%LOCALAPPDATA%\\Microsoft\\WindowsApps\\wt.exe",
-        "runProgramArgs": "",
-        "runProgramStartInDir": "",
-        "runProgramElevationLevel": 0,
-        "runProgramAlreadyRunningAction": 1,
-        "runProgramStartWindowType": 0,
-        "newRemapKeys": ""
+        "newRemapKeys": "20"
       },
       {
-        "originalKeys": "91;66",
+        "originalKeys": "260;66",
         "exactMatch": true,
+        "runProgramElevationLevel": 0,
         "operationType": 1,
+        "runProgramAlreadyRunningAction": 1,
+        "runProgramStartWindowType": 0,
         "runProgramFilePath": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
         "runProgramArgs": "",
         "runProgramStartInDir": "",
+        "unicodeText": "*Unsupported*"
+      },
+      {
+        "originalKeys": "260;81",
+        "exactMatch": true,
+        "operationType": 0,
+        "newRemapKeys": "18;115"
+      },
+      {
+        "originalKeys": "260;84",
+        "exactMatch": true,
         "runProgramElevationLevel": 0,
+        "operationType": 1,
         "runProgramAlreadyRunningAction": 1,
         "runProgramStartWindowType": 0,
-        "newRemapKeys": ""
+        "runProgramFilePath": "%LOCALAPPDATA%\\Microsoft\\WindowsApps\\wt.exe",
+        "runProgramArgs": "",
+        "runProgramStartInDir": "",
+        "unicodeText": "*Unsupported*"
       },
-      { "originalKeys": "91;81", "exactMatch": true, "operationType": 0, "newRemapKeys": "18;115" },
-      { "originalKeys": "162;18;16;67", "exactMatch": true, "operationType": 0, "newRemapKeys": "20" },
-      { "originalKeys": "91;18;67", "exactMatch": true, "operationType": 0, "newRemapKeys": "20" }
+      {
+        "originalKeys": "260;18;67",
+        "exactMatch": true,
+        "newRemapKeys": "20"
+      }
     ],
     "appSpecific": []
   },
