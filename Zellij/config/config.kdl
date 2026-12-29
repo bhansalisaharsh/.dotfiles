@@ -438,3 +438,14 @@ show_startup_tips true
 // Default: true
 // 
 show_release_notes false
+
+show_executable_name_only true
+theme_dark "catppuccin-mocha"
+theme_light "catppuccin-macchiato"
+explicit_theme_hue "dark"
+pane_frame_style "full"
+ui {
+    pane_frames {
+        rounded_corners true
+    }
+}
